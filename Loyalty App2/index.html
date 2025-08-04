@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop Login/Register</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 400px; margin: auto; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Shop Login / Register</h2>
+  <input type="text" id="username" placeholder="Username" />
+  <input type="text" id="shopname" placeholder="Shop Name" />
+  <input type="password" id="password" placeholder="Password" />
+  
+  <button id="loginBtn">Login</button>
+  <button id="registerBtn">Register</button>
+
+  <script>
+   document.getElementById('loginBtn').onclick = () => {
+  const username = document.getElementById('username').value.trim();
+  const shopname = document.getElementById('shopname').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (!username || !shopname || !password) {
+    alert('Please fill all fields to login.');
+    return;
+  }
+
+  // Redirect to QR Scan page with username & shopname
+  window.location.href = `scan.html?username=${encodeURIComponent(username)}&shopname=${encodeURIComponent(shopname)}`;
+};
+
+    // Register button click handler
+    document.getElementById('registerBtn').onclick = () => {
+      // Go to registration form page
+      window.location.href = 'register.html';
+    };
+  </script>
+</body>
+</html>

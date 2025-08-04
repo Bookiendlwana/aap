@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register New Shop</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 400px; margin: auto; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Register New Shop</h2>
+  <form id="registrationForm">
+    <input type="text" id="newUsername" placeholder="Username" required />
+    <input type="text" id="newShopName" placeholder="Shop Name" required />
+    <input type="password" id="newPassword" placeholder="Password" required />
+    <input type="text" id="address" placeholder="Shop Address" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required />
+    <button type="submit">Submit Registration</button>
+  </form>
+
+  <script>
+    document.getElementById('registrationForm').onsubmit = (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('newUsername').value.trim();
+      const shopname = document.getElementById('newShopName').value.trim();
+      const password = document.getElementById('newPassword').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!username || !shopname || !password || !address || !phone) {
+        alert('Please fill all fields.');
+        return;
+      }
+
+      alert(`Registered new shop: ${shopname} for user: ${username}`);
+      // Redirect to dashboard with params
+      window.location.href = `dashboard.html?username=${encodeURIComponent(username)}&shopname=${encodeURIComponent(shopname)}`;
+    };
+  </script>
+</body>
+</html>
